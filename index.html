@@ -11,7 +11,7 @@
   <style>
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #f4f6fa;
+      background-color: #eef2f7;
       color: #0f172a;
       -webkit-tap-highlight-color: transparent;
     }
@@ -19,54 +19,53 @@
       font-family: 'JetBrains Mono', monospace;
     }
     .splash-bg {
-      background: linear-gradient(135deg, #070d1f 0%, #131d38 55%, #461b08 100%);
+      background: linear-gradient(135deg, #060b19 0%, #111c3a 55%, #4a1905 100%);
     }
   </style>
 </head>
 <body class="antialiased">
 
   <!-- Splash Screen -->
-  <div id="splashScreen" onclick="closeSplash()" class="fixed inset-0 z-50 splash-bg flex flex-col items-center justify-center text-center px-6 cursor-pointer">
-    <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300 text-lg font-bold mb-4">
-      🪔
-    </div>
-    <p class="text-[11px] uppercase tracking-[0.22em] text-amber-300/90 font-semibold mb-1.5">ONLINE DAILY RETURN REPORT</p>
-    <h1 class="text-3xl font-extrabold text-white tracking-tight">Welcome Adarsh</h1>
-    <p class="text-sm font-semibold text-amber-400 mt-1">Jai shree Ram</p>
+  <div id="splashScreen" onclick="dismissSplash()" class="fixed inset-0 z-50 splash-bg flex flex-col items-center justify-center text-center px-6 cursor-pointer select-none">
+    <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-2xl mb-3 shadow-lg">🪔</div>
+    <p class="text-[11px] uppercase tracking-[0.24em] text-amber-300/90 font-bold mb-1">ONLINE DAILY RETURN REPORT</p>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Welcome Adarsh</h1>
+    <p class="text-sm sm:text-base font-bold text-amber-400 mt-1">Jai shree Ram</p>
+    <p class="text-[11px] text-slate-300/70 mt-5">Tap anywhere to continue</p>
   </div>
 
-  <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-30 bg-[#0b132b] text-white border-b border-slate-800 shadow-sm">
+  <!-- Top Header & Navigation -->
+  <header class="sticky top-0 z-30 bg-[#080f24] text-white border-b border-slate-800 shadow">
     <div class="max-w-6xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-sm shrink-0">🪔</div>
-        <div class="truncate">
+        <div class="min-w-0">
           <div class="text-xs sm:text-sm font-extrabold tracking-wide uppercase truncate">ONLINE DAILY RETURN REPORT</div>
-          <div id="headerSubText" class="text-[11px] text-slate-300 truncate">Welcome Adarsh • Jai shree Ram</div>
+          <div id="headerSessionInfo" class="text-[11px] text-slate-300 truncate">Welcome Adarsh • Jai shree Ram</div>
         </div>
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <span class="hidden md:inline-block text-[11px] uppercase tracking-wider text-slate-300 mr-1">ONLINE DAILY RETURN REPORT</span>
-        <button id="loginOpenBtn" type="button" onclick="openLoginModal()" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition cursor-pointer">
+        <span class="hidden lg:inline-block text-[11px] uppercase tracking-wider text-slate-400 mr-1">ONLINE DAILY RETURN REPORT</span>
+        <button id="openAuthModalBtn" type="button" onclick="openAuthModal()" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition cursor-pointer">
           Login / Sign In
         </button>
-        <button id="logoutBtn" type="button" onclick="logoutUser()" class="hidden px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs font-semibold transition cursor-pointer">
+        <button id="headerLogoutBtn" type="button" onclick="logoutCurrentUser()" class="hidden px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs font-bold transition cursor-pointer">
           Logout
         </button>
       </div>
     </div>
 
-    <!-- Main Sub-Tabs -->
-    <div class="bg-[#111c3a] border-t border-slate-800">
-      <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2 flex items-center gap-2 overflow-x-auto text-xs font-semibold">
-        <button id="mainTab1" type="button" onclick="switchMainTab('scanner')" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white whitespace-nowrap cursor-pointer">
+    <!-- Sub Navigation Tabs -->
+    <div class="bg-[#0e1936] border-t border-slate-800/90">
+      <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2 flex items-center gap-2 overflow-x-auto text-xs font-bold">
+        <button id="nav-scanner" type="button" onclick="switchTab('scanner')" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white whitespace-nowrap cursor-pointer">
           1. Return Scanner &amp; Entries
         </button>
-        <button id="mainTab2" type="button" onclick="switchMainTab('models')" class="px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 whitespace-nowrap cursor-pointer">
+        <button id="nav-models" type="button" onclick="switchTab('models')" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 whitespace-nowrap cursor-pointer">
           2. 2-Digit Model Codes (11+)
         </button>
-        <button id="mainTab3" type="button" onclick="switchMainTab('admin')" class="px-3 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 whitespace-nowrap cursor-pointer">
+        <button id="nav-admin" type="button" onclick="switchTab('admin')" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 whitespace-nowrap cursor-pointer">
           3. Admin &amp; Approval Control
         </button>
       </div>
@@ -74,146 +73,147 @@
   </header>
 
   <!-- Login / Sign In Modal -->
-  <div id="loginModal" class="fixed inset-0 z-40 bg-slate-950/65 backdrop-blur-[2px] flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="bg-[#0b132b] text-white px-5 py-3.5 text-center">
-        <div class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">LOG IN / SIGN IN</div>
+  <div id="authModal" class="fixed inset-0 z-40 bg-slate-950/65 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <div class="bg-[#080f24] text-white px-5 py-4 text-center relative">
+        <button type="button" onclick="closeAuthModal()" class="absolute right-3 top-3 text-slate-400 hover:text-white text-sm font-bold px-2 py-0.5 cursor-pointer">✕</button>
+        <div class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">LOG IN / SIGN IN</div>
         <h2 class="text-lg font-extrabold tracking-wide uppercase mt-0.5">ONLINE DAILY RETURN REPORT</h2>
         <p class="text-xs text-slate-300 mt-0.5">Sign in with your 10-digit phone number via Password or OTP</p>
       </div>
 
       <div class="p-5 space-y-4">
         <div class="grid grid-cols-2 gap-2">
-          <button id="modePwdBtn" type="button" onclick="setAuthMode('password')" class="py-2 rounded-lg bg-[#0b132b] text-white text-xs font-bold cursor-pointer">
+          <button id="authTabPassword" type="button" onclick="setLoginTab('password')" class="py-2 rounded-lg bg-[#080f24] text-white text-xs font-bold cursor-pointer">
             Password Mode
           </button>
-          <button id="modeOtpBtn" type="button" onclick="setAuthMode('otp')" class="py-2 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">
+          <button id="authTabOtp" type="button" onclick="setLoginTab('otp')" class="py-2 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">
             OTP Mode
           </button>
         </div>
 
-        <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-3">
+        <form id="loginForm" onsubmit="submitLogin(event)" class="space-y-3">
           <div>
             <label class="block text-[11px] font-bold uppercase tracking-wide text-slate-600 mb-1">PHONE NUMBER (10 DIGITS)</label>
-            <input id="authPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit phone number" required class="font-mono-code w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none" />
+            <input id="loginPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit phone number" required class="font-mono-code w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none" />
           </div>
 
           <div>
             <label class="block text-[11px] font-bold uppercase tracking-wide text-slate-600 mb-1">YOUR NAME</label>
-            <input id="authName" type="text" placeholder="Enter your name..." required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none" />
+            <input id="loginName" type="text" placeholder="Enter your name..." required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none" />
           </div>
 
-          <div id="passwordFieldBox">
+          <div id="loginPasswordGroup">
             <label class="block text-[11px] font-bold uppercase tracking-wide text-slate-600 mb-1">PASSWORD</label>
-            <input id="authPassword" type="password" placeholder="Enter password..." required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none" />
+            <input id="loginPassword" type="password" placeholder="Enter password..." required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none" />
           </div>
 
-          <div id="otpFieldBox" class="hidden space-y-2">
-            <div class="flex items-center justify-between gap-2">
+          <div id="loginOtpGroup" class="hidden space-y-2">
+            <div class="flex items-center justify-between">
               <label class="block text-[11px] font-bold uppercase tracking-wide text-slate-600">6-DIGIT OTP CODE</label>
-              <button type="button" onclick="sendDemoOtp()" class="text-xs font-semibold text-blue-600 hover:underline cursor-pointer">Send OTP</button>
+              <button type="button" onclick="generateOtpCode()" class="text-xs font-bold text-blue-600 hover:underline cursor-pointer">Send OTP</button>
             </div>
-            <input id="authOtp" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP" class="font-mono-code w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none" />
-            <p id="otpHint" class="text-[11px] text-emerald-700 hidden"></p>
+            <input id="loginOtp" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP" class="font-mono-code w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none" />
+            <p id="otpNotice" class="hidden text-xs font-semibold text-emerald-700"></p>
           </div>
 
-          <p id="authError" class="text-xs font-semibold text-rose-600 hidden"></p>
+          <p id="loginErrorMsg" class="hidden text-xs font-bold text-rose-600"></p>
 
-          <button type="submit" class="w-full py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold shadow transition cursor-pointer">
+          <button type="submit" class="w-full py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-extrabold shadow transition cursor-pointer">
             Log In / Sign In
           </button>
         </form>
 
-        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-[11px] text-slate-600 space-y-1.5">
-          <div><span class="font-bold text-slate-800">Admin Account:</span> Phone <span class="font-mono-code font-semibold">9109385839</span> with Admin Password unlocks full admin control.</div>
-          <div><span class="font-bold text-slate-800">Team / New User:</span> Starts in a fresh empty workspace with a 6-digit verification code until approved by Admin <span class="font-mono-code font-semibold">9109385839</span> (or when signing in with the approved/shared password).</div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-[11px] text-slate-600 space-y-1.5 leading-relaxed">
+          <div><span class="font-bold text-slate-800">Admin Account:</span> Phone <span class="font-mono-code font-bold text-slate-900">9109385839</span> with Admin Password unlocks full admin control.</div>
+          <div><span class="font-bold text-slate-800">Team / New User:</span> Starts in a fresh empty workspace with a 6-digit verification code until approved by Admin <span class="font-mono-code font-bold text-slate-900">9109385839</span> (or when signing in with the approved/shared password).</div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Main Content -->
+  <!-- Main Workspace -->
   <main class="max-w-6xl mx-auto px-3 sm:px-5 py-4 space-y-4">
 
     <!-- TAB 1: RETURN SCANNER & ENTRIES -->
-    <section id="section-scanner" class="space-y-4">
-      <!-- Step 1: Choose Sales Platform -->
+    <section id="tabPanel-scanner" class="space-y-4">
+      <!-- Step 1: Platform Selection -->
       <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div class="text-[11px] font-bold uppercase tracking-wider text-blue-600">STEP 1 • SELECT PLATFORM</div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-blue-600">STEP 1 • SELECT PLATFORM</div>
             <h2 class="text-base font-extrabold text-slate-900">Choose Sales Platform</h2>
           </div>
           <div class="text-xs font-semibold text-slate-600">
-            Active: <span id="activePlatformBadge" class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-900 font-bold">FLIPKART</span>
+            Active: <span id="selectedPlatformPill" class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-950 font-extrabold">FLIPKART</span>
           </div>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <button type="button" id="plat-FLIPKART" onclick="selectPlatform('FLIPKART')" class="rounded-xl border-2 border-amber-400 bg-amber-50/70 p-3 text-left transition cursor-pointer">
+          <button id="platCard-FLIPKART" type="button" onclick="choosePlatform('FLIPKART')" class="rounded-xl border-2 border-amber-400 bg-amber-50/70 p-3 text-left transition cursor-pointer">
             <div class="text-xs font-extrabold text-blue-700 uppercase">FLIPKART</div>
             <div class="text-[11px] text-slate-500 mt-0.5">Tap to Select</div>
           </button>
-          <button type="button" id="plat-AMAZON" onclick="selectPlatform('AMAZON')" class="rounded-xl border border-slate-200 hover:border-slate-300 bg-white p-3 text-left transition cursor-pointer">
+          <button id="platCard-AMAZON" type="button" onclick="choosePlatform('AMAZON')" class="rounded-xl border border-slate-200 hover:border-slate-300 bg-white p-3 text-left transition cursor-pointer">
             <div class="text-xs font-extrabold text-slate-800 uppercase">AMAZON</div>
             <div class="text-[11px] text-slate-500 mt-0.5">Tap to Select</div>
           </button>
-          <button type="button" id="plat-CLICKTECH" onclick="selectPlatform('CLICKTECH')" class="rounded-xl border border-slate-200 hover:border-slate-300 bg-white p-3 text-left transition cursor-pointer">
+          <button id="platCard-CLICKTECH" type="button" onclick="choosePlatform('CLICKTECH')" class="rounded-xl border border-slate-200 hover:border-slate-300 bg-white p-3 text-left transition cursor-pointer">
             <div class="text-xs font-extrabold text-slate-800 uppercase">CLICKTECH</div>
             <div class="text-[11px] text-slate-500 mt-0.5">Tap to Select</div>
           </button>
-          <button type="button" id="plat-OTHER" onclick="selectPlatform('OTHER')" class="rounded-xl border border-slate-200 hover:border-slate-300 bg-white p-3 text-left transition cursor-pointer">
+          <button id="platCard-OTHER" type="button" onclick="choosePlatform('OTHER')" class="rounded-xl border border-slate-200 hover:border-slate-300 bg-white p-3 text-left transition cursor-pointer">
             <div class="text-xs font-extrabold text-slate-800 uppercase">OTHER</div>
             <div class="text-[11px] text-slate-500 mt-0.5">Custom Platform</div>
           </button>
         </div>
 
-        <div id="customPlatformRow" class="hidden pt-1 flex flex-col sm:flex-row gap-2">
-          <input id="customPlatformInput" type="text" placeholder="ENTER CUSTOM PLATFORM NAME (E.G. MEESHO, MYNTRA...)" class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold uppercase focus:border-blue-600 focus:outline-none" />
-          <button type="button" onclick="applyCustomPlatform()" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
-            Set Platform
+        <div id="customPlatformBox" class="hidden pt-1 flex flex-col sm:flex-row gap-2">
+          <input id="customPlatformText" type="text" placeholder="ENTER CUSTOM PLATFORM (E.G. MEESHO, MYNTRA, OFFLINE)..." class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold uppercase focus:border-blue-600 focus:outline-none" />
+          <button type="button" onclick="saveCustomPlatform()" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
+            Apply Custom
           </button>
         </div>
       </div>
 
-      <!-- Summary Counters -->
+      <!-- Counters -->
       <div class="grid grid-cols-3 gap-2.5">
         <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
           <div class="text-[11px] font-bold uppercase text-slate-500">TOTAL SCANNED</div>
-          <div id="statTotal" class="text-2xl font-extrabold text-slate-900 mt-0.5">0</div>
+          <div id="countTotalScanned" class="text-2xl font-extrabold text-slate-900 mt-0.5">0</div>
         </div>
         <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
           <div class="text-[11px] font-bold uppercase text-emerald-700">FRESH</div>
-          <div id="statFresh" class="text-2xl font-extrabold text-emerald-600 mt-0.5">0</div>
+          <div id="countFreshItems" class="text-2xl font-extrabold text-emerald-600 mt-0.5">0</div>
         </div>
         <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
           <div class="text-[11px] font-bold uppercase text-rose-700">DEFECTIVE</div>
-          <div id="statDefective" class="text-2xl font-extrabold text-rose-600 mt-0.5">0</div>
+          <div id="countDefectiveItems" class="text-2xl font-extrabold text-rose-600 mt-0.5">0</div>
         </div>
       </div>
 
-      <!-- Step Pills + Camera Scanner Toggle -->
+      <!-- Workflow Step Strip + Camera Button -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
           <span class="px-3 py-1.5 rounded-lg bg-blue-600 text-white">1. Tracking ID</span>
           <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700">2. 11-Digit Serial (Auto Model)</span>
           <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700">3. Fresh / Defective</span>
         </div>
-        <button type="button" onclick="toggleCamera()" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-sm transition cursor-pointer">
-          <span id="camBtnLabel">Phone Camera</span>
+        <button type="button" onclick="toggleBarcodeCamera()" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-sm transition cursor-pointer">
+          <span id="barcodeCamBtnText">Phone Camera</span>
         </button>
       </div>
 
       <!-- Camera Scanner Box -->
-      <div id="cameraPanel" class="hidden bg-slate-950 rounded-xl border border-slate-800 p-3 space-y-2">
+      <div id="barcodeCamWrapper" class="hidden bg-slate-950 rounded-xl border border-slate-800 p-3 space-y-2">
         <div class="flex items-center justify-between text-xs text-slate-300">
-          <span>Point camera at Barcode / QR / Serial</span>
-          <button type="button" onclick="stopCamera()" class="text-rose-400 hover:text-rose-300 font-semibold cursor-pointer">Stop Camera</button>
+          <span>Align Barcode / QR / Serial inside box</span>
+          <button type="button" onclick="stopBarcodeCamera()" class="text-rose-400 hover:text-rose-300 font-semibold cursor-pointer">Close Camera</button>
         </div>
-        <div id="scannerContainer" class="w-full max-w-md mx-auto rounded-lg overflow-hidden"></div>
+        <div id="barcodeReader" class="w-full max-w-md mx-auto rounded-lg overflow-hidden"></div>
       </div>
 
-      <!-- Scanning & Condition Form Card -->
+      <!-- Scan & Condition Form -->
       <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-4">
         <!-- 1. Tracking ID -->
         <div class="space-y-1.5">
@@ -222,8 +222,8 @@
             <span class="text-[11px] text-slate-400">Scan or enter • Enter moves to Serial</span>
           </div>
           <div class="flex gap-2">
-            <input id="trackingInput" type="text" onkeydown="onTrackingKey(event)" placeholder="Scan or enter Tracking ID (Press Enter)..." class="font-mono-code flex-1 rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none" />
-            <button type="button" onclick="focusSerial()" class="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold cursor-pointer">
+            <input id="trackingIdInput" type="text" onkeydown="handleTrackingEnter(event)" placeholder="Scan or enter Tracking ID (Press Enter)..." class="font-mono-code flex-1 rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none" />
+            <button type="button" onclick="document.getElementById('serialNumberInput').focus()" class="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold cursor-pointer">
               Next →
             </button>
           </div>
@@ -236,30 +236,30 @@
             <span class="text-[11px] text-slate-400">First 2 digits auto-detect model</span>
           </div>
           <div class="flex gap-2">
-            <input id="serialInput" type="text" oninput="detectModelFromSerial()" onkeydown="onSerialKey(event)" placeholder="Scan or enter 11-digit Serial Number..." class="font-mono-code flex-1 rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none" />
-            <button type="button" onclick="detectModelFromSerial()" class="px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
+            <input id="serialNumberInput" type="text" oninput="autoDetectModel()" onkeydown="handleSerialEnter(event)" placeholder="Scan or enter 11-digit Serial Number..." class="font-mono-code flex-1 rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none" />
+            <button type="button" onclick="autoDetectModel()" class="px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
               Detect
             </button>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <div class="text-xs text-slate-600">
-              MODEL NAME: <span id="detectedModelName" class="font-bold text-blue-700">Waiting for Serial...</span>
+            <div class="text-xs text-slate-700">
+              MODEL NAME: <span id="autoModelResult" class="font-extrabold text-blue-700">Waiting for Serial...</span>
             </div>
-            <select id="manualModelSelect" onchange="onManualModelChange()" class="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 focus:border-blue-600 focus:outline-none">
+            <select id="modelDropdownPicker" onchange="applyDropdownModel()" class="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 focus:border-blue-600 focus:outline-none">
               <option value="">-- Select Model --</option>
             </select>
           </div>
         </div>
 
-        <!-- Multi-Qty Toggle -->
+        <!-- Same Tracking ID / Multi-Qty Mode -->
         <div class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 flex items-center justify-between gap-3">
           <div>
             <div class="text-xs font-bold text-slate-800">Same Tracking ID / Multi-Qty Mode</div>
             <div class="text-[11px] text-slate-500">Keep current Tracking ID after saving to scan another serial under the same tracking number.</div>
           </div>
-          <label class="inline-flex items-center cursor-pointer">
-            <input id="multiQtyToggle" type="checkbox" class="sr-only peer" />
+          <label class="inline-flex items-center cursor-pointer shrink-0">
+            <input id="multiQtySwitch" type="checkbox" class="sr-only peer" />
             <div class="w-10 h-5 bg-slate-300 peer-checked:bg-blue-600 rounded-full relative transition after:content-[''] after:w-4 after:h-4 after:bg-white after:rounded-full after:absolute after:top-0.5 after:left-0.5 peer-checked:after:translate-x-5 after:transition"></div>
           </label>
         </div>
@@ -271,11 +271,11 @@
             <span class="text-[11px] text-slate-400">One tap saves entry</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button type="button" onclick="saveCondition('FRESH')" class="rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white py-3.5 px-4 text-center shadow-sm transition cursor-pointer">
+            <button type="button" onclick="recordReturnEntry('FRESH')" class="rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white py-3.5 px-4 text-center shadow-sm transition cursor-pointer">
               <div class="text-sm font-extrabold uppercase">✓ FRESH</div>
               <div class="text-[11px] text-emerald-100 mt-0.5">Enter / [F] / [1]</div>
             </button>
-            <button type="button" onclick="saveCondition('DEFECTIVE')" class="rounded-xl bg-rose-600 hover:bg-rose-500 text-white py-3.5 px-4 text-center shadow-sm transition cursor-pointer">
+            <button type="button" onclick="recordReturnEntry('DEFECTIVE')" class="rounded-xl bg-rose-600 hover:bg-rose-500 text-white py-3.5 px-4 text-center shadow-sm transition cursor-pointer">
               <div class="text-sm font-extrabold uppercase">✕ DEFECTIVE</div>
               <div class="text-[11px] text-rose-100 mt-0.5">[D] / [2]</div>
             </button>
@@ -288,23 +288,13 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-sm font-extrabold uppercase text-slate-900">DAILY RETURN REPORT LOG</h3>
           <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" onclick="exportExcelFile()" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">
+            <button type="button" onclick="downloadXlsx()" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">
               Download Excel (.xlsx)
             </button>
-            <button type="button" onclick="exportCsvFile()" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold cursor-pointer">
+            <button type="button" onclick="downloadCsv()" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold cursor-pointer">
               Export CSV
             </button>
-            <button type="button" onclick="shareWhatsApp()" class="px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold cursor-pointer">
+            <button type="button" onclick="sendWhatsAppSummary()" class="px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold cursor-pointer">
               WhatsApp Share
             </button>
-            <button type="button" onclick="copyTableText()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer">
-              Copy Table
-            </button>
-            <button type="button" onclick="clearAllLogs()" class="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold cursor-pointer">
-              Clear All
-            </button>
-          </div>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-2">
-          <input id="logSearchInput" type="text" oninput="renderLogs()" placeholder="Search Tracking ID, Serial, Model, or Condition..." 
+            <button type="button" onclick="copyReportRows()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold curso
