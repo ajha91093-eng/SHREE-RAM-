@@ -84,7 +84,7 @@
   <!-- TOAST NOTIFICATION BANNER -->
   <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] px-4 py-3 rounded-2xl shadow-2xl font-bold text-sm flex items-center justify-between transition-all duration-200">
     <span id="toast-msg">Notification</span>
-    <button onclick="hideToast()" class="ml-3 opacity-80 hover:opacity-100 font-black">✕</button>
+    <button type="button" onclick="hideToast()" class="ml-3 opacity-80 hover:opacity-100 font-black">✕</button>
   </div>
 
   <!-- =========================================================
@@ -97,20 +97,18 @@
           Log In / Sign In
         </div>
         <h2 class="text-xl sm:text-2xl font-black text-slate-900 uppercase tracking-tight">ONLINE DAILY RETURN REPORT</h2>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1">Once logged in, you stay signed in even after refresh until you click Log Out.</p>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">Ek baar login karne ke baad refresh par logout nahi hoga jab tak aap khud Log Out na karein.</p>
       </div>
 
-      <!-- Auth Method Tabs: Password vs OTP -->
       <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-2xl mb-4">
-        <button id="auth-tab-password" onclick="setAuthMethod('password')" class="py-2 rounded-xl bg-slate-900 text-white font-extrabold text-xs sm:text-sm transition">
+        <button type="button" id="auth-tab-password" onclick="setAuthMethod('password')" class="py-2 rounded-xl bg-slate-900 text-white font-extrabold text-xs sm:text-sm transition">
           Password Mode
         </button>
-        <button id="auth-tab-otp" onclick="setAuthMethod('otp')" class="py-2 rounded-xl text-slate-600 hover:text-slate-900 font-extrabold text-xs sm:text-sm transition">
+        <button type="button" id="auth-tab-otp" onclick="setAuthMethod('otp')" class="py-2 rounded-xl text-slate-600 hover:text-slate-900 font-extrabold text-xs sm:text-sm transition">
           OTP Mode
         </button>
       </div>
 
-      <!-- Login Form -->
       <div class="space-y-3">
         <div>
           <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1">Phone Number (10 Digits)</label>
@@ -122,13 +120,11 @@
           <input id="login-name-input" type="text" placeholder="Enter your name..." class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none text-sm font-bold" />
         </div>
 
-        <!-- Password Field -->
         <div id="login-password-group">
           <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1">Password</label>
           <input id="login-password-input" type="password" placeholder="Enter password..." class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none text-sm font-bold" />
         </div>
 
-        <!-- OTP Field -->
         <div id="login-otp-group" class="hidden space-y-2">
           <div class="flex items-center justify-between gap-2">
             <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-600">6-Digit OTP</label>
@@ -138,13 +134,13 @@
           <p id="otp-helper-hint" class="text-[11px] text-slate-500 font-medium">Tap "Generate OTP" to create a 6-digit code for login.</p>
         </div>
 
-        <button onclick="handleAuthSubmit()" class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm sm:text-base shadow-lg transition">
+        <button type="button" onclick="handleAuthSubmit()" class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm sm:text-base shadow-lg transition">
           Log In / Sign In
         </button>
 
         <div class="pt-2 border-t border-slate-100 text-[11px] text-slate-500 space-y-1">
           <p><strong class="text-slate-700">Admin Account:</strong> Phone <span class="font-mono-code font-bold">9109385839</span> with Admin Password unlocks full Admin control.</p>
-          <p><strong class="text-slate-700">Data Safety:</strong> Logging out never deletes your saved return entries or cancel tracking logs.</p>
+          <p><strong class="text-slate-700">Data Safety:</strong> Log Out karne par bhi aapka data kabhi delete nahi hoga.</p>
         </div>
       </div>
     </div>
@@ -179,8 +175,8 @@
       <h3 id="confirm-title" class="text-lg font-extrabold text-slate-900">Are you sure?</h3>
       <p id="confirm-desc" class="text-sm text-slate-500 mt-1 mb-5">This action cannot be undone.</p>
       <div class="flex gap-3">
-        <button onclick="closeConfirmModal()" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm">Cancel</button>
-        <button id="confirm-yes-btn" class="flex-1 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm">Confirm</button>
+        <button type="button" onclick="closeConfirmModal()" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm">Cancel</button>
+        <button type="button" id="confirm-yes-btn" class="flex-1 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm">Confirm</button>
       </div>
     </div>
   </div>
@@ -213,15 +209,15 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <button id="login-header-btn" onclick="openLoginModal()" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-xs font-extrabold text-white transition">
+        <button type="button" id="login-header-btn" onclick="openLoginModal()" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-xs font-extrabold text-white transition">
           Log In / Sign In
         </button>
 
-        <button id="logout-btn" onclick="logoutUser()" class="hidden px-3 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600 border border-rose-500/50 text-xs font-extrabold text-rose-200 hover:text-white transition">
+        <button type="button" id="logout-btn" onclick="logoutUser()" class="hidden px-3 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600 border border-rose-500/50 text-xs font-extrabold text-rose-200 hover:text-white transition">
           Log Out
         </button>
 
-        <button id="sound-toggle-btn" onclick="toggleSound()" title="Toggle Sound" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-400">
+        <button type="button" id="sound-toggle-btn" onclick="toggleSound()" title="Toggle Sound" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-400">
           <svg id="sound-icon-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
           </svg>
@@ -232,25 +228,24 @@
       </div>
     </div>
 
-    <!-- Navigation Tabs (Includes New 4. Settings & App Download) -->
+    <!-- Navigation Tabs -->
     <div class="max-w-6xl mx-auto mt-3 pt-2.5 border-t border-slate-800/80 flex items-center gap-2 overflow-x-auto">
-      <button id="tab-btn-scanner" onclick="switchMainTab('scanner')" class="px-4 py-2 rounded-xl bg-blue-600 text-white font-extrabold text-xs sm:text-sm whitespace-nowrap transition">
+      <button type="button" id="tab-btn-scanner" onclick="switchMainTab('scanner')" class="px-4 py-2 rounded-xl bg-blue-600 text-white font-extrabold text-xs sm:text-sm whitespace-nowrap transition">
         1. Return Scanner &amp; Entries
       </button>
-      <button id="tab-btn-models" onclick="switchMainTab('models')" class="px-4 py-2 rounded-xl bg-slate-800/70 hover:bg-slate-800 text-slate-300 font-bold text-xs sm:text-sm whitespace-nowrap transition">
+      <button type="button" id="tab-btn-models" onclick="switchMainTab('models')" class="px-4 py-2 rounded-xl bg-slate-800/70 hover:bg-slate-800 text-slate-300 font-bold text-xs sm:text-sm whitespace-nowrap transition">
         2. 2-Digit Model Codes (11+)
       </button>
-      <button id="tab-btn-admin" onclick="switchMainTab('admin')" class="px-4 py-2 rounded-xl bg-slate-800/70 hover:bg-slate-800 text-slate-300 font-bold text-xs sm:text-sm whitespace-nowrap transition flex items-center gap-1.5">
+      <button type="button" id="tab-btn-admin" onclick="switchMainTab('admin')" class="px-4 py-2 rounded-xl bg-slate-800/70 hover:bg-slate-800 text-slate-300 font-bold text-xs sm:text-sm whitespace-nowrap transition flex items-center gap-1.5">
         <span>3. Admin &amp; Approval</span>
         <span class="px-1.5 py-0.5 text-[10px] rounded bg-amber-500 text-slate-950 font-black">ADMIN</span>
       </button>
-      <button id="tab-btn-settings" onclick="switchMainTab('settings')" class="px-4 py-2 rounded-xl bg-slate-800/70 hover:bg-slate-800 text-slate-300 font-bold text-xs sm:text-sm whitespace-nowrap transition flex items-center gap-1.5">
+      <button type="button" id="tab-btn-settings" onclick="switchMainTab('settings')" class="px-4 py-2 rounded-xl bg-slate-800/70 hover:bg-slate-800 text-slate-300 font-bold text-xs sm:text-sm whitespace-nowrap transition flex items-center gap-1.5">
         <span>4. Settings &amp; Download APK</span>
       </button>
     </div>
   </header>
-
-  <!-- =========================================================
+    <!-- =========================================================
        MAIN WORKSPACE CONTAINER
   ========================================================== -->
   <main class="flex-1 max-w-6xl w-full mx-auto p-3 sm:p-5 space-y-5">
@@ -273,42 +268,40 @@
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
-          <button onclick="selectPlatform('FLIPKART')" id="plat-btn-FLIPKART" class="plat-card py-4 px-3 rounded-2xl border-2 border-blue-600 bg-blue-600 text-white font-black text-sm sm:text-base shadow-sm transition flex flex-col items-center justify-center gap-1">
+          <button type="button" onclick="selectPlatform('FLIPKART')" id="plat-btn-FLIPKART" class="plat-card py-4 px-3 rounded-2xl border-2 border-blue-600 bg-blue-600 text-white font-black text-sm sm:text-base shadow-sm transition flex flex-col items-center justify-center gap-1">
             <span>FLIPKART</span>
             <span class="text-[11px] font-semibold opacity-85">Single / Multi</span>
           </button>
 
-          <button onclick="selectPlatform('AMAZON')" id="plat-btn-AMAZON" class="plat-card py-4 px-3 rounded-2xl border-2 border-slate-200 hover:border-amber-500 bg-amber-50/40 text-slate-900 font-black text-sm sm:text-base shadow-sm transition flex flex-col items-center justify-center gap-1">
+          <button type="button" onclick="selectPlatform('AMAZON')" id="plat-btn-AMAZON" class="plat-card py-4 px-3 rounded-2xl border-2 border-slate-200 hover:border-amber-500 bg-amber-50/40 text-slate-900 font-black text-sm sm:text-base shadow-sm transition flex flex-col items-center justify-center gap-1">
             <span>AMAZON</span>
             <span class="text-[11px] font-semibold opacity-75">Single / Multi</span>
           </button>
 
-          <button onclick="selectPlatform('CLICKTECH')" id="plat-btn-CLICKTECH" class="plat-card py-4 px-3 rounded-2xl border-2 border-slate-200 hover:border-emerald-600 bg-emerald-50/40 text-slate-900 font-black text-sm sm:text-base shadow-sm transition flex flex-col items-center justify-center gap-1">
+          <button type="button" onclick="selectPlatform('CLICKTECH')" id="plat-btn-CLICKTECH" class="plat-card py-4 px-3 rounded-2xl border-2 border-slate-200 hover:border-emerald-600 bg-emerald-50/40 text-slate-900 font-black text-sm sm:text-base shadow-sm transition flex flex-col items-center justify-center gap-1">
             <span>CLICKTECH</span>
-            <span class="text-[11px] font-semibold opacity-75">Auto Multi-Qty (1–20+)</span>
+            <span class="text-[11px] font-semibold opacity-75">Multi-Qty &amp; Model (1–20+)</span>
           </button>
 
-          <button onclick="toggleOtherPlatformBox()" id="plat-btn-OTHER" class="plat-card py-4 px-3 rounded-2xl border-2 border-slate-200 hover:border-slate-800 bg-slate-100/70 text-slate-900 font-black text-sm sm:text-base shadow-sm transition flex flex-col items-center justify-center gap-1">
+          <button type="button" onclick="toggleOtherPlatformBox()" id="plat-btn-OTHER" class="plat-card py-4 px-3 rounded-2xl border-2 border-slate-200 hover:border-slate-800 bg-slate-100/70 text-slate-900 font-black text-sm sm:text-base shadow-sm transition flex flex-col items-center justify-center gap-1">
             <span>OTHER</span>
             <span class="text-[11px] font-semibold opacity-75">Custom Platform</span>
           </button>
 
-          <button onclick="selectCancelProductMode()" id="plat-btn-CANCEL" class="plat-card col-span-2 sm:col-span-1 py-4 px-3 rounded-2xl border-2 border-rose-300 hover:border-rose-600 bg-rose-50 text-rose-900 font-black text-sm sm:text-base shadow-sm transition flex flex-col items-center justify-center gap-1">
+          <button type="button" onclick="selectCancelProductMode()" id="plat-btn-CANCEL" class="plat-card col-span-2 sm:col-span-1 py-4 px-3 rounded-2xl border-2 border-rose-300 hover:border-rose-600 bg-rose-50 text-rose-900 font-black text-sm sm:text-base shadow-sm transition flex flex-col items-center justify-center gap-1">
             <span>CANCEL PRODUCT</span>
             <span class="text-[11px] font-semibold opacity-80">Only Tracking ID</span>
           </button>
         </div>
 
-        <!-- Custom Other Platform Input -->
         <div id="other-platform-row" class="hidden mt-3 pt-3 border-t border-slate-100 flex gap-2">
           <input id="other-platform-input" type="text" placeholder="Enter custom platform name (e.g. MEESHO, MYNTRA)..." class="flex-1 px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none text-sm font-bold uppercase" />
-          <button onclick="applyOtherPlatform()" class="px-5 py-3 rounded-xl bg-slate-900 text-white font-extrabold text-sm">Set</button>
+          <button type="button" onclick="applyOtherPlatform()" class="px-5 py-3 rounded-xl bg-slate-900 text-white font-extrabold text-sm">Set</button>
         </div>
 
-        <!-- Clicktech Multi-Qty Info Banner -->
         <div id="clicktech-info-banner" class="hidden mt-3 rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
           <div class="text-xs sm:text-sm text-emerald-900 font-bold">
-            CLICKTECH Multi-Qty &amp; Multi-Model Active: Ek hi Tracking ID par 1, 2, 15, ya 20+ alag-alag models ke serial scan karein. Packet khatam hone par <strong>New Tracking ID</strong> dabayein.
+            CLICKTECH Multi-Qty &amp; Multi-Model Active: Ek hi Tracking ID par 1, 2, 15, ya 20+ alag-alag models ke serial scan karein. Packet khatam hone par <strong>Done This Tracking → Next Packet</strong> dabayein.
           </div>
           <button type="button" onclick="finishMultiQtyTracking()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs shrink-0">
             Done This Tracking → Next Packet
@@ -316,4 +309,706 @@
         </div>
       </section>
 
-      <!-- ============================================
+      <!-- =====================================================
+           CANCEL PRODUCT ONLY WORKSPACE
+      ====================================================== -->
+      <section id="cancel-product-workspace" class="hidden space-y-4">
+        <div class="bg-white rounded-3xl shadow-md border-2 border-rose-200 p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-rose-600">All Platforms • Cancel Order Tracking</div>
+              <h2 class="text-lg sm:text-xl font-black text-slate-900">Cancel Product Tracking Entry</h2>
+            </div>
+            <button type="button" onclick="toggleCameraScanner('cancel')" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs sm:text-sm">
+              📷 Scan Cancel Tracking
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Cancel Platform</label>
+              <select id="cancel-platform-select" class="w-full px-3.5 py-3 rounded-xl border-2 border-slate-200 focus:border-rose-600 focus:outline-none text-sm font-extrabold">
+                <option value="FLIPKART">FLIPKART</option>
+                <option value="AMAZON">AMAZON</option>
+                <option value="CLICKTECH">CLICKTECH</option>
+                <option value="MEESHO">MEESHO</option>
+                <option value="OTHER">OTHER</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Cancel Order Tracking ID (Scan or Type &amp; Press Enter)</label>
+              <div class="flex gap-2">
+                <input id="cancel-tracking-input" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();saveCancelEntry();}" placeholder="Scan or enter Cancel Tracking ID..." class="font-mono-code flex-1 px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-rose-600 focus:outline-none text-sm sm:text-base font-bold" />
+                <button type="button" onclick="saveCancelEntry()" class="px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm">
+                  Save Cancel
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="cancel-cam-box" class="hidden bg-slate-950 rounded-2xl p-3 space-y-2">
+            <div class="flex items-center justify-between text-xs text-slate-300">
+              <span>Point camera at Cancel Packet Tracking Barcode</span>
+              <button type="button" onclick="stopCameraScanner()" class="text-rose-400 font-bold">Close Camera</button>
+            </div>
+            <div id="cancel-qr-reader" class="w-full max-w-md mx-auto rounded-xl overflow-hidden"></div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-black uppercase text-slate-900">
+              CANCEL PRODUCT TRACKING LOG (<span id="cancel-total-count">0</span>)
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportCancelExcel()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs">
+                Download Cancel Excel (.xlsx)
+              </button>
+              <button type="button" onclick="shareCancelWhatsApp()" class="px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs">
+                WhatsApp Share
+              </button>
+              <button type="button" onclick="confirmClearCancelLogs()" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs">
+                Clear Cancel Log
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 uppercase text-xs">
+                  <th class="py-2.5 px-3">#</th>
+                  <th class="py-2.5 px-3">PLATFORM</th>
+                  <th class="py-2.5 px-3">CANCEL TRACKING ID</th>
+                  <th class="py-2.5 px-3">DATE &amp; TIME</th>
+                  <th class="py-2.5 px-3">USER</th>
+                  <th class="py-2.5 px-3">MANAGE</th>
+                </tr>
+              </thead>
+              <tbody id="cancel-table-body" class="divide-y divide-slate-100">
+                <tr><td colspan="6" class="py-6 text-center text-slate-400">No cancel product entries yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           NORMAL RETURN SCANNER WORKSPACE
+      ====================================================== -->
+      <div id="normal-return-workspace" class="space-y-5">
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-xs font-extrabold uppercase text-slate-500">TOTAL SCANNED</div>
+            <div id="stat-total" class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">0</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-xs font-extrabold uppercase text-emerald-700">FRESH</div>
+            <div id="stat-fresh" class="text-2xl sm:text-3xl font-black text-emerald-600 mt-1">0</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-xs font-extrabold uppercase text-amber-700">REFURBISH</div>
+            <div id="stat-refurbish" class="text-2xl sm:text-3xl font-black text-amber-600 mt-1">0</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-xs font-extrabold uppercase text-rose-700">DEFECTIVE</div>
+            <div id="stat-defective" class="text-2xl sm:text-3xl font-black text-rose-600 mt-1">0</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+            <span id="step-pill-1" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white">1. Tracking ID</span>
+            <span id="step-pill-2" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700">2. 11-Digit Serial (Auto Model)</span>
+            <span id="step-pill-3" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700">3. Fresh / Refurbish / Defective</span>
+          </div>
+          <button type="button" onclick="toggleCameraScanner('return')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm shadow-sm flex items-center gap-1.5">
+            <span>📷</span>
+            <span id="return-cam-btn-label">Phone Camera</span>
+          </button>
+        </div>
+
+        <div id="return-cam-box" class="hidden bg-slate-950 rounded-2xl border border-slate-800 p-3.5 space-y-2">
+          <div class="flex items-center justify-between text-xs text-slate-300">
+            <span>Point camera at Barcode / QR / Serial Number</span>
+            <button type="button" onclick="stopCameraScanner()" class="text-rose-400 hover:text-rose-300 font-extrabold">Close Camera</button>
+          </div>
+          <div id="return-qr-reader" class="w-full max-w-md mx-auto rounded-xl overflow-hidden"></div>
+        </div>
+
+        <section class="bg-white rounded-3xl shadow-md border border-slate-200 p-5 sm:p-6 space-y-5">
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-black uppercase text-blue-700">1. TRACKING ID</label>
+              <button type="button" onclick="clearCurrentTracking()" class="text-xs font-bold text-slate-400 hover:text-rose-600">Clear Tracking</button>
+            </div>
+            <div class="flex gap-2">
+              <input id="tracking-input" type="text" onkeydown="onTrackingEnter(event)" placeholder="Scan or enter Tracking ID (Press Enter)..." class="scanner-focus-ring font-mono-code flex-1 px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-blue-600 focus:outline-none text-sm sm:text-base font-bold" />
+              <button type="button" onclick="focusSerialInput()" class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm">
+                Next →
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-black uppercase text-blue-700">2. 11-DIGIT SERIAL NUMBER (FIRST 2 DIGITS = AUTO MODEL)</label>
+              <span id="serial-char-count" class="font-mono-code text-xs font-bold text-slate-500">0 / 11</span>
+            </div>
+            <div class="flex gap-2">
+              <input id="serial-input" type="text" oninput="onSerialInputChange()" onkeydown="onSerialEnter(event)" placeholder="Scan or enter 11-digit Serial Number..." class="scanner-focus-ring font-mono-code flex-1 px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-blue-600 focus:outline-none text-sm sm:text-base font-bold" />
+              <button type="button" onclick="onSerialInputChange(true)" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm">
+                Detect
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="text-xs sm:text-sm font-bold text-slate-700">
+                MODEL NAME: <span id="detected-model-label" class="font-black text-blue-700">Waiting for Serial...</span>
+              </div>
+              <select id="manual-model-dropdown" onchange="onManualDropdownSelect()" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 focus:border-blue-600 focus:outline-none">
+                <option value="">-- Select Model Manually --</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs sm:text-sm font-extrabold text-slate-900">Same Tracking ID / Multi-Qty &amp; Multi-Model Mode</div>
+              <div class="text-[11px] text-slate-500">ON rakhne par ek hi Tracking ID par 1, 2, 15, ya 20+ alag-alag models ke serial lagatar scan kar sakte hain.</div>
+            </div>
+            <label class="inline-flex items-center cursor-pointer shrink-0">
+              <input id="multi-qty-toggle" type="checkbox" class="sr-only peer" />
+              <div class="w-11 h-6 bg-slate-300 peer-checked:bg-blue-600 rounded-full relative transition after:content-[''] after:w-5 after:h-5 after:bg-white after:rounded-full after:absolute after:top-0.5 after:left-0.5 peer-checked:after:translate-x-5 after:transition"></div>
+            </label>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <label class="text-xs font-black uppercase text-blue-700">3. SELECT CONDITION (TEENO MEIN SE EK PAR TOUCH KARNE PAR HI ENTRY SAVE HOGI)</label>
+              <span class="text-[11px] font-bold text-slate-500">Tap Fresh / Refurbish / Defective to save &amp; proceed</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button type="button" onclick="saveReturnEntry('FRESH')" class="rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white py-4 px-4 text-center shadow-md transition cursor-pointer">
+                <div class="text-base font-black uppercase">✓ FRESH</div>
+                <div class="text-[11px] text-emerald-100 mt-0.5 font-semibold">Shortcut: [F] / [1]</div>
+              </button>
+
+              <button type="button" onclick="saveReturnEntry('REFURBISH')" class="rounded-2xl bg-amber-500 hover:bg-amber-600 active:scale-[0.99] text-slate-950 py-4 px-4 text-center shadow-md transition cursor-pointer">
+                <div class="text-base font-black uppercase">↻ REFURBISH</div>
+                <div class="text-[11px] text-amber-950/80 mt-0.5 font-bold">Shortcut: [R] / [2]</div>
+              </button>
+
+              <button type="button" onclick="saveReturnEntry('DEFECTIVE')" class="rounded-2xl bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white py-4 px-4 text-center shadow-md transition cursor-pointer">
+                <div class="text-base font-black uppercase">✕ DEFECTIVE</div>
+                <div class="text-[11px] text-rose-100 mt-0.5 font-semibold">Shortcut: [D] / [3]</div>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white rounded-3xl shadow-md border border-slate-200 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-black uppercase text-slate-900">DAILY RETURN REPORT LOG</h3>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="exportReturnExcel()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
+                Download Excel (.xlsx)
+              </button>
+              <button type="button" onclick="exportReturnCsv()" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">
+                Export CSV
+              </button>
+              <button type="button" onclick="shareReturnWhatsApp()" class="px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold">
+                WhatsApp Share
+              </button>
+              <button type="button" onclick="copyReturnTable()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold">
+                Copy Table
+              </button>
+              <button type="button" onclick="confirmClearReturnLogs()" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">
+                Clear All
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="search-log-input" type="text" oninput="renderReturnLogs()" placeholder="Search Tracking ID, Serial, Model, or Condition..." class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm focus:border-blue-600 focus
+                <script>
+    const KEY_SESSION = 'odrr_permanent_session_v4';
+    const KEY_RETURN_DATA = 'odrr_return_entries_safe_v4';
+    const KEY_CANCEL_DATA = 'odrr_cancel_entries_safe_v4';
+    const KEY_MODELS = 'odrr_model_codes_safe_v4';
+    const KEY_USERS = 'odrr_users_safe_v4';
+    const KEY_SHARED_PASS = 'odrr_shared_pass_safe_v4';
+    const KEY_PREFS = 'odrr_prefs_safe_v4';
+
+    const ADMIN_PHONE = '9109385839';
+    const ADMIN_PASS = 'Aadijha@930';
+
+    const DEFAULT_MODELS = [
+      { code: '01', name: 'Atom 3x' },
+      { code: '02', name: '4x Air' },
+      { code: '03', name: 'S21' },
+      { code: '04', name: '4x Plus' },
+      { code: '05', name: 'S24' },
+      { code: '06', name: 'C210' },
+      { code: '07', name: 'C212' },
+      { code: '08', name: 'THOR 306' },
+      { code: '09', name: 'Atom 4x' },
+      { code: '10', name: 'ZEN 9X' },
+      { code: '11', name: 'DLP 6X' },
+      { code: '12', name: 'Pro Max' }
+    ];
+
+    const DUAL_MODEL_MAP = {
+      '24': ['4x Plus', 'Atom 7x']
+    };
+
+    let currentSession = JSON.parse(localStorage.getItem(KEY_SESSION) || 'null');
+    let returnEntries = JSON.parse(localStorage.getItem(KEY_RETURN_DATA) || '[]');
+    let cancelEntries = JSON.parse(localStorage.getItem(KEY_CANCEL_DATA) || '[]');
+    let modelCodes = JSON.parse(localStorage.getItem(KEY_MODELS) || 'null') || [...DEFAULT_MODELS];
+    let usersList = JSON.parse(localStorage.getItem(KEY_USERS) || '[]');
+    let sharedPass = localStorage.getItem(KEY_SHARED_PASS) || 'ReturnTeam@100';
+    let appPrefs = JSON.parse(localStorage.getItem(KEY_PREFS) || '{"sound":true,"strict11":true}');
+
+    let activePlatform = 'FLIPKART';
+    let isCancelMode = false;
+    let authMethod = 'password';
+    let generatedOtp = '';
+    let qrScanner = null;
+    let activeCamMode = null;
+    let deferredInstallPrompt = null;
+    let confirmCallback = null;
+
+    (function setupDynamicManifest() {
+      const manifestObj = {
+        name: 'ONLINE DAILY RETURN REPORT',
+        short_name: 'Return Report',
+        start_url: window.location.href,
+        display: 'standalone',
+        background_color: '#020617',
+        theme_color: '#020617',
+        icons: [
+          {
+            src: 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23f59e0b%22/><text x=%2250%22 y=%2265%22 font-size=%2252%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%23020617%22>RR</text></svg>',
+            sizes: '192x192',
+            type: 'image/svg+xml'
+          }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+      document.getElementById('dynamic-manifest').setAttribute('href', URL.createObjectURL(blob));
+    })();
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    async function triggerAppInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice.outcome === 'accepted') {
+          showToast('App installed on your device!', 'emerald');
+        }
+        deferredInstallPrompt = null;
+      } else {
+        showToast('Chrome menu (⋮) → "Install app" ya "Add to Home screen" par tap karein.', 'blue');
+      }
+    }
+
+    function downloadOfflineAppPackage() {
+      const docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Online_Daily_Return_Report_App.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Offline App package downloaded!', 'emerald');
+    }
+
+    function hideSplashScreen() {
+      const el = document.getElementById('splash-screen');
+      if (el) el.classList.add('hidden');
+    }
+
+    function openLoginModal() {
+      const m = document.getElementById('login-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeLoginModal() {
+      const m = document.getElementById('login-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function setAuthMethod(method) {
+      authMethod = method;
+      const pBtn = document.getElementById('auth-tab-password');
+      const oBtn = document.getElementById('auth-tab-otp');
+      const pGrp = document.getElementById('login-password-group');
+      const oGrp = document.getElementById('login-otp-group');
+
+      if (method === 'password') {
+        pBtn.className = 'py-2 rounded-xl bg-slate-900 text-white font-extrabold text-xs sm:text-sm transition';
+        oBtn.className = 'py-2 rounded-xl text-slate-600 hover:text-slate-900 font-extrabold text-xs sm:text-sm transition';
+        pGrp.classList.remove('hidden');
+        oGrp.classList.add('hidden');
+      } else {
+        oBtn.className = 'py-2 rounded-xl bg-slate-900 text-white font-extrabold text-xs sm:text-sm transition';
+        pBtn.className = 'py-2 rounded-xl text-slate-600 hover:text-slate-900 font-extrabold text-xs sm:text-sm transition';
+        pGrp.classList.add('hidden');
+        oGrp.classList.remove('hidden');
+      }
+    }
+
+    function sendDemoOtp() {
+      const phone = document.getElementById('login-phone-input').value.trim();
+      if (!/^\d{10}$/.test(phone)) {
+        showToast('Enter valid 10-digit phone number first.', 'rose');
+        return;
+      }
+      generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById('login-otp-input').value = generatedOtp;
+      document.getElementById('otp-helper-hint').textContent = `Your 6-digit OTP is: ${generatedOtp}`;
+      showToast(`OTP Generated: ${generatedOtp}`, 'emerald');
+    }
+
+    function handleAuthSubmit() {
+      const phone = document.getElementById('login-phone-input').value.trim();
+      const name = document.getElementById('login-name-input').value.trim() || 'Adarsh';
+      const pwd = document.getElementById('login-password-input').value;
+      const otp = document.getElementById('login-otp-input').value.trim();
+
+      if (!/^\d{10}$/.test(phone)) {
+        showToast('Please enter a 10-digit phone number.', 'rose');
+        return;
+      }
+
+      if (authMethod === 'password') {
+        const isAdmin = phone === ADMIN_PHONE && pwd === ADMIN_PASS;
+        const isTeam = pwd === sharedPass;
+        if (!isAdmin && !isTeam) {
+          showToast('Incorrect phone number or password.', 'rose');
+          return;
+        }
+      } else {
+        if (!otp || otp.length < 4) {
+          showToast('Please generate or enter 6-digit OTP.', 'rose');
+          return;
+        }
+      }
+
+      const role = phone === ADMIN_PHONE ? 'ADMIN' : 'TEAM';
+      currentSession = { phone, name, role, loggedInAt: new Date().toISOString() };
+      localStorage.setItem(KEY_SESSION, JSON.stringify(currentSession));
+
+      if (!usersList.some((u) => u.phone === phone)) {
+        usersList.unshift({ id: Date.now(), name, phone, role });
+        localStorage.setItem(KEY_USERS, JSON.stringify(usersList));
+      }
+
+      updateAuthUI();
+      renderAdminUsers();
+      closeLoginModal();
+      showToast(`Welcome ${name}! Session saved permanently.`, 'emerald');
+    }
+
+    function logoutUser() {
+      currentSession = null;
+      localStorage.removeItem(KEY_SESSION);
+      updateAuthUI();
+      openLoginModal();
+      showToast('Logged out. Your saved data is 100% safe.', 'blue');
+    }
+
+    function updateAuthUI() {
+      const info = document.getElementById('header-user-info');
+      const loginBtn = document.getElementById('login-header-btn');
+      const logoutBtn = document.getElementById('logout-btn');
+
+      if (currentSession) {
+        info.textContent = `${currentSession.name} (${currentSession.role} • ${currentSession.phone})`;
+        loginBtn.classList.add('hidden');
+        logoutBtn.classList.remove('hidden');
+      } else {
+        info.textContent = 'Not Logged In';
+        loginBtn.classList.remove('hidden');
+        logoutBtn.classList.add('hidden');
+      }
+    }
+
+    function switchMainTab(tab) {
+      ['scanner', 'models', 'admin', 'settings'].forEach((t) => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tab) {
+          btn.className = 'px-4 py-2 rounded-xl bg-blue-600 text-white font-extrabold text-xs sm:text-sm whitespace-nowrap transition flex items-center gap-1.5';
+        } else {
+          btn.className = 'px-4 py-2 rounded-xl bg-slate-800/70 hover:bg-slate-800 text-slate-300 font-bold text-xs sm:text-sm whitespace-nowrap transition flex items-center gap-1.5';
+        }
+      });
+    }
+
+    function selectPlatform(plat) {
+      isCancelMode = false;
+      activePlatform = plat;
+      document.getElementById('selected-platform-pill').textContent = `Active: ${plat}`;
+      document.getElementById('cancel-product-workspace').classList.add('hidden');
+      document.getElementById('normal-return-workspace').classList.remove('hidden');
+      document.getElementById('other-platform-row').classList.toggle('hidden', plat !== 'OTHER');
+
+      const cards = ['FLIPKART', 'AMAZON', 'CLICKTECH', 'OTHER', 'CANCEL'];
+      cards.forEach((c) => {
+        const el = document.getElementById(`plat-btn-${c}`);
+        if (c === plat) {
+          el.className = 'plat-card py-4 px-3 rounded-2xl border-2 border-blue-600 bg-blue-600 text-white font-black text-sm sm:text-base shadow-md transition flex flex-col items-center justify-center gap-1';
+        } else if (c === 'CANCEL') {
+          el.className = 'plat-card col-span-2 sm:col-span-1 py-4 px-3 rounded-2xl border-2 border-rose-300 hover:border-rose-600 bg-rose-50 text-rose-900 font-black text-sm sm:text-base shadow-sm transition flex flex-col items-center justify-center gap-1';
+        } else {
+          el.className = 'plat-card py-4 px-3 rounded-2xl border-2 border-slate-200 hover:border-blue-500 bg-white text-slate-900 font-black text-sm sm:text-base shadow-sm transition flex flex-col items-center justify-center gap-1';
+        }
+      });
+
+      const multiToggle = document.getElementById('multi-qty-toggle');
+      const ctBanner = document.getElementById('clicktech-info-banner');
+      if (plat === 'CLICKTECH') {
+        multiToggle.checked = true;
+        ctBanner.classList.remove('hidden');
+      } else {
+        multiToggle.checked = false;
+        ctBanner.classList.add('hidden');
+      }
+
+      document.getElementById('tracking-input').focus();
+    }
+
+    function toggleOtherPlatformBox() {
+      selectPlatform('OTHER');
+      document.getElementById('other-platform-input').focus();
+    }
+
+    function applyOtherPlatform() {
+      const val = document.getElementById('other-platform-input').value.trim().toUpperCase();
+      if (!val) return;
+      activePlatform = val;
+      document.getElementById('selected-platform-pill').textContent = `Active: ${val}`;
+      showToast(`Platform set to ${val}`, 'blue');
+    }
+
+    function selectCancelProductMode() {
+      isCancelMode = true;
+      document.getElementById('selected-platform-pill').textContent = 'Active: CANCEL PRODUCT';
+      document.getElementById('normal-return-workspace').classList.add('hidden');
+      document.getElementById('cancel-product-workspace').classList.remove('hidden');
+      document.getElementById('other-platform-row').classList.add('hidden');
+      document.getElementById('clicktech-info-banner').classList.add('hidden');
+
+      ['FLIPKART', 'AMAZON', 'CLICKTECH', 'OTHER'].forEach((c) => {
+        document.getElementById(`plat-btn-${c}`).className = 'plat-card py-4 px-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-900 font-black text-sm sm:text-base shadow-sm transition flex flex-col items-center justify-center gap-1';
+      });
+      document.getElementById('plat-btn-CANCEL').className = 'plat-card col-span-2 sm:col-span-1 py-4 px-3 rounded-2xl border-2 border-rose-700 bg-rose-600 text-white font-black text-sm sm:text-base shadow-md transition flex flex-col items-center justify-center gap-1';
+
+      document.getElementById('cancel-tracking-input').focus();
+    }
+
+    function saveCancelEntry() {
+      const plat = document.getElementById('cancel-platform-select').value;
+      const trkInput = document.getElementById('cancel-tracking-input');
+      const tracking = trkInput.value.trim();
+
+      if (!tracking) {
+        showToast('Please scan or enter Cancel Tracking ID.', 'rose');
+        trkInput.focus();
+        return;
+      }
+
+      const userLabel = currentSession ? `${currentSession.name} (${currentSession.phone})` : 'Adarsh (9109385839)';
+      cancelEntries.unshift({
+        id: Date.now(),
+        platform: plat,
+        trackingId: tracking,
+        timestamp: new Date().toLocaleString('en-IN'),
+        user: userLabel
+      });
+      localStorage.setItem(KEY_CANCEL_DATA, JSON.stringify(cancelEntries));
+
+      trkInput.value = '';
+      trkInput.focus();
+      playBeep(880, 90);
+      renderCancelLogs();
+      showToast(`Cancel Tracking saved (${plat})`, 'emerald');
+    }
+
+    function deleteCancelEntry(id) {
+      cancelEntries = cancelEntries.filter((c) => c.id !== id);
+      localStorage.setItem(KEY_CANCEL_DATA, JSON.stringify(cancelEntries));
+      renderCancelLogs();
+    }
+
+    function confirmClearCancelLogs() {
+      openConfirmModal('Clear Cancel Product Log?', 'All cancel product tracking entries will be removed.', () => {
+        cancelEntries = [];
+        localStorage.setItem(KEY_CANCEL_DATA, '[]');
+        renderCancelLogs();
+      });
+    }
+
+    function renderCancelLogs() {
+      document.getElementById('cancel-total-count').textContent = String(cancelEntries.length);
+      const tbody = document.getElementById('cancel-table-body');
+      if (cancelEntries.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-400">No cancel product entries yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = cancelEntries.map((c, i) => `
+        <tr>
+          <td class="py-2.5 px-3 text-slate-500">${i + 1}</td>
+          <td class="py-2.5 px-3 font-extrabold text-rose-700">${c.platform}</td>
+          <td class="py-2.5 px-3 font-mono-code font-bold text-slate-900">${c.trackingId}</td>
+          <td class="py-2.5 px-3 text-slate-500 text-xs">${c.timestamp}</td>
+          <td class="py-2.5 px-3 text-slate-600 text-xs">${c.user}</td>
+          <td class="py-2.5 px-3"><button type="button" onclick="deleteCancelEntry(${c.id})" class="text-rose-600 hover:underline font-bold">Delete</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function exportCancelExcel() {
+      if (cancelEntries.length === 0 || typeof XLSX === 'undefined') {
+        showToast('No cancel entries to export.', 'rose');
+        return;
+      }
+      const ws = XLSX.utils.json_to_sheet(cancelEntries.map((c, i) => ({
+        SNo: i + 1,
+        Platform: c.platform,
+        Cancel_Tracking_ID: c.trackingId,
+        Date_Time: c.timestamp,
+        User: c.user
+      })));
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Cancel_Products');
+      XLSX.writeFile(wb, 'Cancel_Product_Tracking_Report.xlsx');
+    }
+
+    function shareCancelWhatsApp() {
+      const listText = cancelEntries.slice(0, 25).map((c, i) => `${i + 1}. [${c.platform}] ${c.trackingId}`).join('%0A');
+      const msg = `*CANCEL PRODUCT TRACKING REPORT*%0ATotal Cancel Packets: ${cancelEntries.length}%0A%0A${listText}`;
+      window.open(`https://wa.me/?text=${msg}`, '_blank');
+    }
+
+    function clearCurrentTracking() {
+      document.getElementById('tracking-input').value = '';
+      document.getElementById('tracking-input').focus();
+    }
+
+    function finishMultiQtyTracking() {
+      document.getElementById('tracking-input').value = '';
+      document.getElementById('serial-input').value = '';
+      document.getElementById('detected-model-label').textContent = 'Waiting for Serial...';
+      document.getElementById('tracking-input').focus();
+      showToast('Ready for next Tracking ID!', 'blue');
+    }
+
+    function onTrackingEnter(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        focusSerialInput();
+      }
+    }
+
+    function focusSerialInput() {
+      document.getElementById('serial-input').focus();
+    }
+
+    function onSerialEnter(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        onSerialInputChange(true);
+        showToast('Ab niche Fresh, Refurbish, ya Defective mein se ek par touch karein.', 'blue');
+      }
+    }
+
+    function onSerialInputChange(forceModal = false) {
+      const serial = document.getElementById('serial-input').value.trim();
+      document.getElementById('serial-char-count').textContent = `${serial.length} / 11`;
+      const label = document.getElementById('detected-model-label');
+
+      if (serial.length < 2) {
+        label.textContent = 'Waiting for Serial...';
+        return;
+      }
+
+      const prefix = serial.slice(0, 2);
+      if (DUAL_MODEL_MAP[prefix] && (forceModal || serial.length >= 11)) {
+        openDualModelModal(prefix, serial, DUAL_MODEL_MAP[prefix]);
+        return;
+      }
+
+      const found = modelCodes.find((m) => m.code === prefix);
+      if (found) {
+        label.textContent = found.name;
+        document.getElementById('manual-model-dropdown').value = found.name;
+      } else {
+        label.textContent = `Unknown Code (${prefix})`;
+      }
+    }
+
+    function onManualDropdownSelect() {
+      const val = document.getElementById('manual-model-dropdown').value;
+      if (val) {
+        document.getElementById('detected-model-label').textContent = val;
+      }
+    }
+
+    function openDualModelModal(prefix, serial, options) {
+      document.getElementById('dual-prefix-badge').textContent = prefix;
+      document.getElementById('dual-serial-preview').textContent = serial;
+      const box = document.getElementById('dual-model-options');
+      box.innerHTML = options.map((opt, idx) => `
+        <button type="button" onclick="pickDualModel('${opt}')" class="py-4 px-4 rounded-2xl bg-slate-900 hover:bg-blue-600 text-white font-black text-base transition">
+          [${idx + 1}] ${opt}
+        </button>
+      `).join('');
+      const modal = document.getElementById('dual-model-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function pickDualModel(modelName) {
+      document.getElementById('detected-model-label').textContent = modelName;
+      document.getElementById('manual-model-dropdown').value = modelName;
+      const modal = document.getElementById('dual-model-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveReturnEntry(condition) {
+      const tracking = document.getElementById('tracking-input').value.trim();
+      const serial = document.getElementById('serial-input').value.trim();
+      let model = document.getElementById('detected-model-label').textContent.trim();
+
+      if (!tracking) {
+        showToast('Pehle 1. Tracking ID scan ya enter karein.', 'rose');
+        document.getElementById('tracking-input').focus();
+        return;
+      }
+      if (!serial) {
+        showToast('Pehle 2. Serial Number scan ya enter karein.', 'rose');
+        document.getElementById('serial-input').focus();
+        return;
+      }
+      if (appPrefs.strict11 && serial.length !== 11) {
+        showToast(`Serial ${serial.length} digits ka hai (11 digits required).`, 'rose');
+        document.getElementById('serial-input').focus();
+        return;
+      }
+
+      if (model === 'Waiting for Serial...' || model.startsWith('Unknown Code')) {
+        model = document.getElementById('manual-model-dropdown').value || 'Unmapped Model';
